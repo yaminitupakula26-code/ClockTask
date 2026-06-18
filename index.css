@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Clock</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg, #1e3c72, #2a5298, #6dd5ed);
+            font-family:Arial, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="clock-container">
+        <h1 id="clock"></h1>
+    </div>
+
+    <script>
+        function myclock() {
+            let now = new Date();
+            let h = now.getHours();
+            let m = now.getMinutes();
+            let s = now.getSeconds();
+            let mer = "AM";
+
+            if (h >= 12) {
+                mer = "PM";
+            }
+
+            if (h > 12) {
+                h = h - 12;
+            }
+
+            if (h == 0) {
+                h = 12;
+            }
+
+            if (m < 10) {
+                m = "0" + m;
+            }
+
+            if (s < 10) {
+                s = "0" + s;
+            }
+
+            document.getElementById("clock").innerHTML =
+                h + ":" + m + ":" + s + " " + mer;
+        }
+
+        myclock();
+        setInterval(myclock, 1000);
+    </script>
+
+</body>
+</html>
